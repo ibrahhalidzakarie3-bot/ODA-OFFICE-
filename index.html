@@ -479,13 +479,13 @@ function majForm(){
   $('fvl').textContent=S.v;$('ftl').textContent=S.tl;$('tbox').style.display=S.typ?'':'none';$('ftyp').innerHTML=S.k==='transport'?TR_OPTS:IMMO_OPTS;$('vbox').style.display=S.vid&&!S.txt?'':'none';
   $('pbox').style.display=S.art||S.ann?'none':'';$('abox').hidden=!S.art;
   ['fvl','fven','ftl','ftel'].forEach(i=>$(i).style.display=S.ann?'none':'');$('sellnote').style.display=S.ann?'none':'';
-  $('fvfl').textContent=S.k==='video'?'🎬 Choisir une vidéo (20 Mo max)':'🎬 Choisir une vidéo (40 Mo max)';
+  $('fvfl').textContent=S.k==='video'?'🎬 Choisir une vidéo (20 Mo max)':S.k==='annonce'?'🎬 Choisir une vidéo (facultatif si tu ajoutes une photo)':'🎬 Choisir une vidéo (40 Mo max)';
   ['fpt','ths','pkph'].forEach(i=>$(i).style.display=S.txt?'none':'');
   $('vlbox').hidden=!S.vl;
   $('abobox').hidden=!S.abo;$('vsbox').hidden=!S.vl;
   if(S.vl){const cv=$('fvs').value;$('fvs').innerHTML='<option value="">ODA SHOP (compte officiel)</option>'+items.filter(p=>p.section==='vendeur'&&p.code).map(p=>`<option value="${esc(p.code)}">${esc(p.name||'')} (${esc(p.code)})</option>`).join('');$('fvs').value=cv}
   if(S.vl){const cur=$('fvlk').value;$('fvlk').innerHTML='<option value="">— Aucun (bouton « Écrire à ODA SHOP ») —</option>'+items.filter(p=>p.code&&p.section!=='annonce'&&p.section!=='video'&&p.status==='En stock').map(p=>`<option value="${esc(p.code)}">${esc(p.code)} · ${esc(p.name||'')}</option>`).join('');$('fvlk').value=cur}
-  $('fpt').textContent=S.ann?(S.vl?'Image de couverture de la vidéo (facultatif, affichée avant la lecture)':'Image de couverture de la vidéo (facultatif)'):S.max>1?"Photos (jusqu'à "+S.max+", la 1re est la photo principale)":'Photo';
+  $('fpt').textContent=S.k==='annonce'?"Photo de l'annonce (à la place de la vidéo, ou en image de couverture)":S.ann?(S.vl?'Image de couverture de la vidéo (facultatif, affichée avant la lecture)':'Image de couverture de la vidéo (facultatif)'):S.max>1?"Photos (jusqu'à "+S.max+", la 1re est la photo principale)":'Photo';
 }
 let cardBlob=null,cardUrl='',persBlob=null,persUrl='';
 function majPers(){const u=persBlob?URL.createObjectURL(persBlob):persUrl;$('pth').innerHTML=u?'<div class="tb"><img src="'+esc(u)+'" alt=""><i>PERSONNE</i></div>':''}
@@ -571,7 +571,7 @@ $('fok').onclick=async()=>{
   if(S.art){if(!persBlob&&!persUrl){$('fmsg').textContent="Ajoute la photo de la personne (pour l'identifier).";return}if(!cardBlob&&!cardUrl){$('fmsg').textContent="Ajoute la photo de sa carte d'identité.";return}if(!$('fquart').value.trim()){$('fmsg').textContent="Écris le quartier de l'artisan.";return}}
   if(S.abo&&!$('fabo').value){$('fmsg').textContent="Indique la date de fin de l'abonnement.";return}
   if(S.txt&&!$('fdesc').value.trim()){$('fmsg').textContent='Écris l\'information pour Tifa.';return}
-  if(S.ann&&!S.txt&&!videoFile&&!(edit&&edit.video_url)){$('fmsg').textContent="Ajoute la vidéo de l'annonce.";return}
+  if(S.ann&&!S.txt&&!videoFile&&!(edit&&edit.video_url)&&!(S.k==='annonce'&&photoList.length)){$('fmsg').textContent=S.k==='annonce'?"Ajoute la vidéo ou la photo de l'annonce.":"Ajoute la vidéo de l'annonce.";return}
   if(S.typ&&!$('ftyp').value){$('fmsg').textContent="Choisis le type d'annonce.";return}
   if(S.prix&&!(vente>0)){$('fmsg').textContent='Écris le prix de vente.';return}
   if(!(vente>=0)||!(achat>=0)){$('fmsg').textContent='Prix invalide.';return}
